@@ -1,0 +1,44 @@
+﻿@model Actividad_Autonoma_QA.Models.Pokemon
+
+<div class="container mt-5">
+    <div class="card shadow-lg p-4 text-center pokemon-details">
+
+        <h1 class="text-capitalize">@Model.Name</h1>
+        <h4>#@Model.Id</h4>
+
+        <img src="@Model.Image" class="pokemon-image" alt="@Model.Name" />
+
+        <hr />
+
+        @foreach (var t in Model.Types)
+        {
+            <span class="badge type-badge">@t</span>
+        }
+
+        <hr />
+
+        <p><strong>Altura:</strong> @Model.Height</p>
+        <p><strong>Peso:</strong> @Model.Weight</p>
+        <p><strong>Experiencia:</strong> @Model.BaseExperience</p>
+
+        <hr />
+
+        <p><strong>HP:</strong> @Model.Hp</p>
+        <p><strong>Ataque:</strong> @Model.Attack</p>
+
+        <hr />
+
+        <h5>Habilidades</h5>
+        <ul>
+            @foreach (var a in Model.Abilities)
+            {
+                <li>@a</li>
+            }
+        </ul>
+
+        <a asp-action="Index" class="btn btn-dark mt-3">
+            Volver
+        </a>
+
+    </div>
+</div>

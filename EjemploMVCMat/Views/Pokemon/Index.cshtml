@@ -1,0 +1,42 @@
+﻿@model List<Actividad_Autonoma_QA.Models.Pokemon>
+
+<div class="container">
+    <h1 class="text-center mb-4">Mini Pokédex</h1>
+
+    <div class="row">
+        @foreach (var p in Model)
+        {
+            <div class="col-md-3 mb-4">
+                <div class="card text-center shadow poke-card">
+
+                    <div class="card-header bg-dark text-white">
+                        #@p.Id
+                    </div>
+
+                    <img src="@p.Image" class="mx-auto mt-3" style="width:100px;" />
+
+                    <div class="card-body">
+                        <h5 class="text-capitalize">@p.Name</h5>
+
+                        @foreach (var t in p.Types)
+                        {
+                            <span class="badge bg-success">@t</span>
+                        }
+
+                        <div class="mt-2">
+                            <small>HP: @p.Hp</small><br />
+                            <small>ATK: @p.Attack</small>
+                        </div>
+
+                        <a asp-action="Details"
+                           asp-route-url="@p.Url"
+                           class="btn btn-primary mt-2">
+                            Ver más
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        }
+    </div>
+</div>
